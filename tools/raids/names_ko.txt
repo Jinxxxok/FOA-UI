@@ -1,0 +1,243 @@
+# 포에버 공격대 공략 이름 → 한국어 (게임 속 이름)
+#  출처: 포에버 게임 자료(DB2) 한국어판 — wago.tools wowf 1.60.1.71542 SpellName · Spell(설명) · DungeonEncounter, 2026-12-20 받음
+#  줄 모양: 영어|한국어|주문 번호(있으면 게임에서 그 번호의 이름 · 툴팁을 씀)
+#  * 로 시작하는 한국어 = 게임 자료에 이름이 없어 FOA 가 붙인 말 (설명용 · 게임 이름 아님)
+#  @보스 키|보이는 이름(대상 창)|전투 이름(공격대 처치 알림 · 다르면)|전투 번호
+#  #npc 영어|NPC 번호 = 게임 자료에 한국어 이름이 없어 게임에 물어 보는 NPC (못 받으면 영어)
+
+@onyxia|오닉시아||1084
+@chillhowl|한기포효||3491
+@tangleclaw|장로 얽힌발톱||3486
+@khalith|공포직공 칼리스||3489
+@well|슬픔의 샘||3483
+@amethrax|아메스랙스||3484
+@ravus|라부스와 달리사|세이야드의 고통|3485
+@dellynar|델리나르 송우드||3487
+@sonya|소냐 다크할로우||3490
+@umbrinoth|움브리노스||3488
+@bandalar|반달라|정상의 수호자 반달라|3337
+@decay|부패의 고대정령||3344
+@battalion|잃어버린 시간의 대대||3339
+@sylvestris|실베스트리스 더스크송|실베스트리스와 폭풍망령|3340
+@gloomlurker|늙은 암울잠복자||3338
+@gharalis|심연의 가랄리스||3345
+@kathris|귀신 들린 카스리스||3346
+@anara|아나라 칠윈드|월식의 여사제|3341
+@minderel|장로 민데렐|알라로의 회복|3342
+@stillwind|추적자 스틸윈드||3343
+@council|가시 의회||3347
+@nythus|꿈결속자 니투스||3348
+@wildking|야생왕||3349
+
+#npc Mave Whisperwind|250085
+#npc Baelin Ashleaf|250084
+#npc Lady Starsong|250083
+#npc Elder Sendariel|250082
+
+# 사람 · 쫄 이름 (주문 설명 · 소환 주문에서)
+Broodweaver Arrax|혈족재봉사 아락스
+Mist-Forgotten Horror|안개에 잊힌 공포
+Stormwraith|폭풍망령
+Sylvestris|실베스트리스
+Ala'ro|알라로
+Alarro|알라로
+Huntresses|여사냥꾼
+Huntress|여사냥꾼
+Druid of the Talon|갈퀴발톱의 드루이드
+Druid of the Claw|발톱의 드루이드
+Dryad|드리아드
+Vaelorian|바엘로리안
+Basaltus|바살투스
+Astraea|*아스트라이아
+Ravus|라부스
+Darlissa|달리사
+Del'lynar|델리나르
+Kathris|카스리스
+Gharalis|가랄리스
+Nythus|니투스
+Anara|아나라
+Sonya|소냐
+Raging Rumblers|대지의 우레정령
+Corrupted Tear|부패한 눈물
+Wild Spirit|야생 영혼
+Pearl of Elune|엘룬의 진주|1262321
+
+# 오닉시아 (예전 주문 · 깊은 숨결은 게임 이름이 "화염 숨결"이라 구분용으로 그대로)
+Flame Breath|화염 숨결|18435
+Tail Sweep|꼬리 휩쓸기|15847
+Fireball|화염구|18392
+Deep Breath|깊은 숨결
+Bellowing Roar|우레와 같은 포효
+
+# 지하굴
+Frost stacks|지독한 한기 (냉기 중첩)|1302609
+Bitter Cold|지독한 한기|1302609
+Snowlder Toss|눈바위 던지기|1302766
+Pull + Blizzard|*끌어당긴 뒤 눈보라|1311628
+Blizzard|눈보라|1311628
+Stalagmite Upheaval|석순 융기|1302987
+Rime Slam|서릿발 강타|1302623
+Totems|*토템
+Totemic Resurgence|토템의 회생|1302496
+Chain Lightning|연쇄 번개
+Crushing Waters|파괴의 물|1301174
+Shared health|*생명력 공유
+Fixate|시선 고정
+Coiled Gallows|휘감긴 교수대|1292319
+Dreadful Pierce|무시무시한 꿰뚫기|1292327
+Paralyzing Venom|마비시키는 독|1308190
+Ruinous Blight|파멸을 부르는 역병|1292328
+Binding Webs|속박의 그물|1310530
+Enrage|격노
+Power Overwhelming|압도적인 힘|1293381
+Merciless Flood|무자비한 범람|1293569
+Hydraulic Press|수압 압착|1293599
+Violent Swell|격렬한 너울|1293604
+Geode Pulse|정동석 파동|1305867
+Big crystal|*큰 수정
+Unstable Amethyst|불안정한 자수정|1306262
+Crystal Breaker|수정 파괴자|1322304
+Jagged Wounds|삐죽삐죽한 상처|1303673
+Ravish|황홀|1292465
+Primal Attraction|원초적 이끌림|1292381
+Heartbreak|심장을 노려라!|1308989
+Out With a Bang|폭발적인 대단원|1292397
+Passion Nova|열정의 회오리|1293180
+Love Crazed|사랑의 광기|1292383
+Arcane Orb|신비의 보주|1295752
+Arcane Vulnerability|비전 저항력 약화|1298674
+Arcane Cascade|쏟아지는 비전|1295636
+Inexorable Advance|거침없는 진격|1296945
+Runic Tempest|룬 폭풍우|1295651
+Time Stop|시간 정지
+Shadow Strike|어둠의 일격|1292387
+Forceful Kick|강력한 발차기|1292753
+Fan of Knives|칼날 부채|1292396
+Trap of Night|밤의 덫|1305350
+Shadow Barrage|암흑 탄막|1305053
+Mark of the Raven|까마귀의 징표|1308918
+Avatar of Vengeance|복수의 화신|1285610
+Deepening Shadows|깊어지는 어둠|1293002
+Nether Tear|황천 가르기|1301741
+Mark of the Legion / Doom / Chaos|*징표 (파멸의 징표 · 혼돈의 징표 등)|1295704
+Mark of Doom|파멸의 징표|1295704
+Mark of Chaos|혼돈의 징표|1295767
+Pit Lord Siphoned|지옥의 군주 착취|1317826
+Fiery Remains|불타는 잔해|1308537
+Phase Explosion|위상 폭발|1296425
+Rain of Chaos|혼돈의 비|1295719
+Infernal Slash|불지옥 베기|1295687
+Hellfire|지옥의 불길|1295875
+Leeching Strike|흡혈의 강타|1296665
+
+# 하이잘 정상
+Wild Slash|거친 베기|1250494
+Entangling Roots|휘감는 뿌리
+Heaven's Wrath|천상의 격노|1250387
+Force of Nature|자연의 군대|1250320
+Rotting Breath|썩어가는 숨결|1258572
+Mycosis|진균증|1258783
+Spore-Scarred|포자 상흔|1258753
+Putrefaction|부패 작용|1259290
+Chaos Brand|혼돈의 낙인|1290792
+Fel Kindling|지옥 덧불|1290729
+Chaotic Attack|혼돈의 공격|1291026
+Boulder Toss|바위 던지기|1291085
+Avalanche Wave|눈사태 파동|1291107
+Curse of the Mountain|산의 저주|1313152
+Arcane Bloom|신비한 개화|1313333
+Phasic Rend|위상 분쇄|1291146
+Prismatic Aegis|오색 아이기스|1291152
+Adds|*쫄
+Poison Spear|독 창|1294189
+Everlasting Bond|영원한 결속|1272366
+Charged Shot|충전 사격|1272771
+Rupture|파열
+Ricochet|톱날 유탄|1272758
+Rain of Arrows|화살의 비|1272606
+Lightning Aura|번개 오라|1307007
+Ruination|황폐|1272973
+Storm Leap|폭풍 도약|1272959
+Unnerving Mist|불길한 안개|1271816
+Beseech the Mists|안개를 향한 간청|1271853
+Writhing Agony|몸부림치는 고뇌|1271866
+Knockback|날리기
+Vicious Bite|타락의 이빨|1263129
+Boiling Scream|끓는 비명|1263086
+Reeking Miasma|악취 나는 독기|1298627
+Rotting Spit|썩어가는 타액|1263244
+Unstable Possession|불안정한 빙의|1287664
+Soul Tether|영혼의 사슬|1270498
+Malady|병폐|1270427
+Shrouding Bolt|장막의 화살|1269404
+Aura of Fear|공포의 오라|1294620
+Shriek|절규|1269546
+Haunt|유령 출몰|1269872
+Lunar / Umbral Fire|달 불꽃 / 암영의 불꽃|1270650
+Lunar Fire|달 불꽃|1270650
+Umbral Fire|암영의 불꽃|1270651
+Lunar / Umbral Mark|달의 징표 / 암영의 징표|1271351
+Lunar Mark|달의 징표|1271351
+Umbral Mark|암영의 징표|1271352
+Collapsing Star|붕괴하는 별|1271357
+Umbral Collapse|암영 붕괴|1271567
+Starfall|별똥별|1294725
+Bulwark|*보루 (보호막)
+Lunar Cascade|쏟아지는 달빛|1294848
+Singularity|특이점|1293989
+Expulsion|배출
+Strength of the Moon|달의 힘|1288479
+Lucent Beam|빛나는 광선|1288490
+Lunar Rage|달의 분노|1306794
+Debilitate|쇠약|1288447
+Faerie Fire|요정의 불꽃|1286041
+Moonfire|달빛섬광
+Prismatic Affliction|오색 고통|1286043
+Prismatic|오색 고통|1286043
+Cyclone|회오리바람|1286042
+Thorns Aura|가시 오라
+Pierce Armor|방어구 관통|1288908
+Chilling Blade|한기의 칼날|1294273
+Serrated Barb|톱니 가시|1287976
+Multi-Shot|일제 사격|1289053
+Burning Blade|불타는 칼날단|1294269
+Freezing Arrow|얼음의 화살|1288845
+Howling Wind|울부짖는 바람|1285990
+Thrash|난타
+Biting Chill|살을 에는 추위|1289375
+Tranquility|평온
+Rejuvenation|회복
+Lunar Guidance|달의 인도|1289134
+Sunfire|태양섬광
+Tiger's Fury|맹공격
+Empowering Roar|강화의 포효|1289145
+Astral Influence|천공의 영향력|1289132
+Mass Insect Swarm|대규모 곤충 떼|1289133
+Barkskin|나무 껍질
+Hurricane|허리케인
+Breath of Decay|부패의 숨결|1315237
+Emerald Lightning|에메랄드 번개|1270262
+Crushing Brambles|짓이기는 가시덤불|1270998
+Unstable Dream|불안정한 꿈|1270643
+Dreamfall/Skyfall|꿈내림 등|1269045
+Dreamfall|꿈내림|1269045
+Convoke the Spirits|영혼 소집|1269047
+Wild Form|야생 형상|1269150
+Assimilation|동화 작용|1269558
+Spider Form|거미 변신|1268815
+Silken Tomb|비단 무덤|1269632
+Malignancy|악성 종양|1269624
+Dread Raven Form|공포의 까마귀 변신|1268774
+Dreadful Screech|섬뜩한 울음소리|1269585
+Dire Laceration|광포한 난도질|1269603
+Thunder Lizard Form|천둥도마뱀 변신|1268826
+Savage Slam|야만적인 격돌|1269868
+Forms|*변신
+
+# 해제 종류
+=Magic|마법
+=Poison|독
+=Curse|저주
+=Disease|질병
+=Magic (offensive)|마법 (보스에게 걸린 것을 벗기기)
+=Poison/Curse/...|독 · 저주 등
