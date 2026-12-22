@@ -64,7 +64,8 @@ def Sid(en):
         if part in SID: return SID[part]
 
 ALIAS = {  # 같은 전투에 나오는 다른 NPC (툴팁 · 보스 알아보기)
-    "battalion": [263564, 250080], "council": [250082, 250083, 250084], "ravus": [259906],
+    "battalion": [263564, 250080], "council": [250082, 250083, 250084, 263142, 263143], "ravus": [259906],
+    "wildking": [256466], "sylvestris": [250071],
 }
 
 def lua(v, ind=0):
