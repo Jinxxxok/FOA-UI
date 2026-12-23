@@ -293,7 +293,10 @@ def build_wowhead(key, w, use_s):
             order = sorted(range(len(rs)), key=lambda k: (rs[k][0], k))
             for k in order:
                 gr, note, i, zone = rs[k]
-                if i in gset or any(a[1] == i for a in alt): continue
+                # 같은 아이템은 한 번만 — 단 주장비 · 보조장비는 칸마다 따로 (쌍수: 같은 무기가 두 칸 표에 다른 등급으로 나온다)
+                wpn = inv in (16, 17)
+                if (g.get(inv) == i) if wpn else (i in gset): continue
+                if any(a[1] == i and (a[0] == inv or not (wpn and a[0] in (16, 17))) for a in alt): continue
                 if zone and i in plain: continue
                 nt = plain[i][1] if (not zone and i in plain) else (ko_note(note, gr) or '상황용')
                 gr = plain[i][0] if (not zone and i in plain) else gr
