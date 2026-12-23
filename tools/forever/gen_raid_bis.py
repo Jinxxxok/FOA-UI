@@ -129,6 +129,11 @@ def ko_note(note, row_g):
         elif 'realistic' in n: add('레이드 전 · 구하기 쉬움')
         elif 'technical' in n: add('레이드 전 세트')
         else: add('레이드 전 BIS')
+    if re.search(r'\bnear bis\b', n): add('거의 BIS')
+    if 'hyjal' in n: add('하이잘')
+    if 'boe/craftable' in n: add('제작 · 거래 가능')
+    if 'crafter only' in n: add('제작자 전용')
+    if 'legendary' in n: add('전설')
     if 'situational' in n and not mob: add('상황용')
     return ' · '.join(tags[:2])
 GRADE_LV = {'BIS': 0, 'S+': 1, 'S': 2}
