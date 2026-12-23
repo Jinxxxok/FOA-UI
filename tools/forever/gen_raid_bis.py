@@ -174,13 +174,15 @@ H3 = {'head': 1, 'neck': 2, 'shoulders': 3, 'back': 15, 'chest': 5, 'wrists': 9,
       '1h dagger weapons': 'dag', 'weapons': 'mh', 'offhands': 17, 'off hands': 17, 'shield': 17,
       'ranged': 18, 'ranged weapon': 18, 'wands': 18, 'idols': 18, 'libram': 18, 'librams': 18, 'relics': 18}
 H3_FIX = {('PALADIN:prot', '2h weapons'): 17}   # 보호 성기사 공략의 "2H Weapons" 칸은 실제로 방패 목록
+# 공략 표 실수: 다른 칸 아이템이 섞인 줄 (아이템 페이지로 확인한 실제 칸) — 그 칸에서 뺀다
+SLOT_ERR = {('PALADIN:holy', 'waist'): {278967}}   # 영원한 헌신의 킬트 = 다리 (허리 표에도 Great 로 올라 있음 · 12-21 공략)
 GSLOT = {'head': 1, 'neck': 2, 'shoulders': 3, 'shoulder': 3, 'back': 15, 'chest': 5, 'wrist': 9, 'wrists': 9,
          'hands': 10, 'waist': 6, 'legs': 7, 'feet': 8, 'ring1': 11, 'ring2': 12, 'trinket1': 13, 'trinket2': 14,
          'mainhand': 16, 'main-hand': 16, 'weapon': 16, 'offhand': 17, 'ranged': 18, 'idol': 18, 'relic': 18}
 # 한 벌 표가 없는 공략: 주무기 고르기 (2h = 양손 · mh = 한손+보조 · dw = 쌍수)
 WEAP = {'WARRIOR:arms': '2h', 'WARRIOR:fury': 'dw', 'WARRIOR:prot': 'mh', 'PALADIN:prot': 'mh', 'PALADIN:ret': '2h',
         'SHAMAN:ele': 'mh', 'SHAMAN:enh': '2h', 'WARLOCK:aff': '2h', 'WARLOCK:demo': '2h', 'WARLOCK:destro': '2h',
-        'HUNTER:mm': '2h', 'DRUID:guardian': 'mh'}
+        'HUNTER:mm': '2h', 'HUNTER:bm': '2h', 'DRUID:guardian': 'mh'}
 # 칸별 표가 아직 레이드 전 목록인 공략 (레이드 BiS 중 레이드 아이템 비율로 가름) · 빌려 쓰는 전문화
 BORROW = {'PRIEST:disc': ('PRIEST:holy', 'Wowhead 신성 사제 레이드 BiS %s (수양 공략은 아직 레이드 전 목록)'),
           'HUNTER:bm': ('HUNTER:mm', 'Wowhead 사격 사냥꾼 레이드 BiS %s (야수 공략은 아직 레이드 전 목록)')}
@@ -256,9 +258,19 @@ def build_wowhead(key, w, use_s):
             if t in ('2h', 'mh', 'dag'): inv = 16
             else: inv = t
             rs = []
+            bad = SLOT_ERR.get((key, h3), ())
             for gr, note, ids, zone in lst:
-                for i in cell_ids(ids): rs.append((gr, note, i, zone))
+                for i in cell_ids(ids):
+                    if i not in bad: rs.append((gr, note, i, zone))
             rows_by.append((inv, t, rs))
+        # 같은 아이템이 서로 다른 방어구 칸 표에 있으면 알려 준다 (공략 실수 · SLOT_ERR 에 넣기)
+        seen_at = {}
+        for inv, t, rs in rows_by:
+            if inv in (16, 17, 18): continue
+            for r in rs:
+                k0 = 11 if inv in (11, 12) else (13 if inv in (13, 14) else inv)
+                if r[2] in seen_at and seen_at[r[2]] != k0: print('  ! 칸 겹침', key, r[2], seen_at[r[2]], k0)
+                seen_at.setdefault(r[2], k0)
         # 한 벌 표가 없거나 빠진 칸: 칸마다 조건 없는 BiS 첫째 (메모에 "Raid BiS" 가 있으면 그게 먼저)
         #  BiS 가 모자라면(반지 · 장신구 두 칸) 다음 등급에서
         def pick(rs, need):
@@ -352,7 +364,7 @@ def make_src(slot_of):
 
 report = {}
 for key, d in specs.items():
-    if key in BORROW: continue
+    if key in BORROW: continue   # 아래에서 (자기 공략이 레이드 목록이면 그것 · 아니면 빌림)
     w, ms = d.get('wowhead'), d.get('mythicsim')
     ready = w and raid_ready(w)
     if w and ready:
@@ -368,10 +380,56 @@ for key, d in specs.items():
         out[key] = ('Wowhead 레이드 BiS ' + date_label(w['date']) + ' (칸별 등급 표는 아직 레이드 전)', g, alt, make_src(so), False, {})
         report[key] = 'wowhead 한 벌만'
 for key, (base, label) in BORROW.items():
+    # 자기 공략이 레이드 목록이 되면 빌리지 않는다 (야수 사냥꾼: 12-22 공략 개편으로 레이드 표)
+    own = specs.get(key, {}).get('wowhead')
+    if own and raid_ready(own):
+        g, alt, so, gn = build_wowhead(key, own, True)
+        out[key] = ('Wowhead 레이드 BiS ' + date_label(own['date']), g, alt, make_src(so), True, gn)
+        report[key] = 'wowhead+등급'
+        continue
     if base in out:
         frm, g, alt, src, graded, gn = out[base]
         out[key] = (label % date_label(specs[base]['wowhead']['date']), g, alt, src, graded, gn)
         report[key] = '빌림 ← ' + base
+
+# 칸별 표가 아직 레이드 전인 공략(생존 · 야성 · 복원 주술사 · 수양): 그 표의 아이템도 "레이드 전" 대체로 뒤에 붙인다
+#  (레이드 BiS 는 MythicSim · 한 벌 표 · 신성 공략에서 · Wowhead 레이드 전 BiS → S · Great → A · 나머지 → B)
+PRE_G = {0: 2, 1: 2, 2: 3, 3: 4, 4: 4}
+def add_preraid(key, w, g, alt, so):
+    grp = lambda inv: 11 if inv in (11, 12) else (13 if inv in (13, 14) else inv)
+    have = {(grp(a[0]), a[1]): k for k, a in enumerate(alt)}
+    gv = set(g.values())
+    n = 0
+    for h3, lst in w['S']:
+        t = H3_FIX.get((key, h3), H3.get(h3))
+        if t is None: continue
+        inv = 16 if t in ('2h', 'mh', 'dag') else t    # 무기는 양손 · 한손 표 모두 (레이드 전 대안이라 무기 종류는 공략 그대로)
+        bad = SLOT_ERR.get((key, h3), ())
+        for gr, note, ids, zone in lst:
+            if zone: continue
+            for i in cell_ids(ids):
+                if i in bad or (i in gv and inv not in (16, 17)) or g.get(inv) == i: continue
+                kn = ko_note(note, gr)
+                nt = ('레이드 전 BIS' if gr <= 1 else '레이드 전') + ((' · ' + kn) if kn and '레이드 전' not in kn else '')
+                k = have.get((grp(inv), i))
+                if k is not None:
+                    # 시뮬 대체(등급 없음)에도 있는 아이템: 등급을 붙여 3개 제한에 안 잘리게
+                    if len(alt[k]) == 2: alt[k] = (alt[k][0], i, PRE_G[gr], nt); n += 1
+                    continue
+                have[(grp(inv), i)] = len(alt)
+                alt.append((inv, i, PRE_G[gr], nt)); so.setdefault(i, inv); n += 1
+    return n
+for key in list(out):
+    w = specs.get(key, {}).get('wowhead')
+    if not w or report.get(key) == 'wowhead+등급': continue
+    frm, g, alt, src, graded, gn = out[key]
+    alt = list(alt)
+    so = {}
+    n = add_preraid(key, w, g, alt, so)
+    if n:
+        src = dict(src); src.update({k: v for k, v in make_src(so).items() if k not in src})
+        out[key] = (frm, g, alt, src, graded, gn)
+        report[key] += f' + 레이드 전 표 {n}줄'
 
 L = ['-- FOA UI · 포에버 공격대(Phase 1) BIS (자동 생성 · tools/forever/gen_raid_bis.py)',
      '--  Wowhead 포에버 전문화별 BiS 공략 (2026-12-16~22 고친 것 · 12/22 받음) · 한 벌 = BIS · 칸별 등급 표 = 대체',
