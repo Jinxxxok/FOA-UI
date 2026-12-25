@@ -238,7 +238,7 @@ L = ['-- FOA UI · 포에버 BIS · 준비물 (자동 생성 · tools/forever/ge
      '--  (예전: MythicSim 포에버 시뮬 BIS 2026-11-22 · wowforever.be — 자료 파일은 tools/forever 에 남겨 둠)',
      '--       Method WoW Forever 공략 (2026-11-04 · 신성 · 보호 성기사 · 회복 드루이드 · 마부 · 소모품 / 11-24 전사 준비물)',
      '--       Wowhead 포에버 공략 (2026-11 · 마법사 · 징벌 성기사 · 조화 드루이드 · 정기 주술사 준비물 · 능력치 순서)',
-     '-- 소모품: Wowhead 전문화별 "Enchants & Consumables" 공격대 소모품 (2026-12-10 받음 · wowhead_cons.txt) · 도적 독은 주장비(PoisonMH) · 보조장비(PoisonOH)',
+     '-- 소모품: Wowhead 전문화별 "Enchants & Consumables" 공격대 소모품 (2026-12-10 받음 · 12-25 다시 확인 · wowhead_cons.txt) · 도적 독은 주장비(PoisonMH) · 보조장비(PoisonOH)',
      '-- 마법부여: wowf.io 전문화별 추천 (2026-12-09 · 포에버 새 마부 · 목 · 다리 · 보조장비 포함) · wowf 에 없는 칸(머리 · 어깨 …)은 공략 것 · en 넷째 값 1 = wowf',
      '--       공략에 60 추천이 아직 없는 전문화(고양 · 복원 주술사 · 신성 사제 · 야성)는 같은 역할 공략 기준 (psrc 에 적음)',
      '--  아이템 번호는 각 사이트의 와우헤드 포에버 링크 · 포에버 아이템 자료(QuestieDB · ATT)와 이름 대조함',
